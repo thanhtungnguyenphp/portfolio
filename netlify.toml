@@ -1,0 +1,19 @@
+# Netlify config for a static site
+[build]
+  publish = "."  # deploy the repository root
+
+# Optional security headers
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-XSS-Protection = "1; mode=block"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# Optional: pretty URLs
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 200
